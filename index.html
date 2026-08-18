@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Uji Kecerdasan Quwa</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+        .box {
+            background-color: #16213e;
+            border: 3px solid #e94560;
+            display: inline-block;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(233, 69, 96, 0.5);
+            max-width: 400px;
+            position: relative;
+        }
+        h2 { color: #e94560; }
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+            height: 80px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+        #btn-benar {
+            background-color: #0f969c;
+            color: white;
+        }
+        #btn-salah {
+            background-color: #e94560;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎯 KUIS UJI OTAK 🎯</h2>
+    <p id="pertanyaan">Apakah Quwa adalah orang paling ngeselin sedunia?</p>
+    
+    <div class="btn-container">
+        <button id="btn-benar" onclick="pilihBenar()">IYA DONG</button>
+        <button id="btn-salah" onmouseover="kabur()" onclick="kabur()">KAGAK!</button>
+    </div>
+</div>
+
+<script>
+function kabur() {
+    let tombol = document.getElementById('btn-salah');
+    
+    // Mengacak posisi tombol biar kabur pas mau diklik
+    let x = Math.random() * (window.innerWidth - tombol.clientWidth - 50);
+    let y = Math.random() * (window.innerHeight - tombol.clientHeight - 50);
+    
+    tombol.style.position = 'fixed';
+    tombol.style.left = x + 'px';
+    tombol.style.top = y + 'px';
+}
+
+function pilihBenar() {
+    alert("YAKKK BENAR! \nTerima kasih Quwa sudah mengakui diri sendiri secara terpaksa! 😂🏆");
+}
+</script>
+
+</body>
+</html>
